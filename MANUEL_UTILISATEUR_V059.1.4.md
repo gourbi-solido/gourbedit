@@ -248,17 +248,15 @@ Le masquage ne supprime pas la colonne. Il retire seulement son affichage du tab
 
 #### Vue réelle : masquer, réafficher ou supprimer une colonne
 
-L’icône d’œil barré masque la colonne sans supprimer les données. La croix rouge correspond à la suppression de la colonne : contrairement au masquage, cette opération retire la colonne du tableau.
-
-![Réafficher une colonne masquée ou toutes les colonnes](gourbedit_v059.1.4-affichage-tableau-fiche-modele_008a.png)
-
-![Masquer une colonne sans supprimer ses données](gourbedit_v059.1.4-affichage-tableau-fiche-modele_008b.png)
-
-![Supprimer une colonne](gourbedit_v059.1.4-affichage-tableau-fiche-modele_009.png)
+L’icône d’œil barré masque la colonne sans supprimer les données. La croix rouge correspond à la suppression de la colonne : contrairement au masquage, cette opération supprimer définitivement la colonne du tableau.
 
 > **À retenir :** masquez une colonne pour la retirer temporairement de l’affichage. Supprimez-la uniquement si vous souhaitez retirer définitivement la colonne et son contenu. Utilisez **Tout afficher** pour rétablir les colonnes masquées.
 
 Pour masquer une colonne :
+
+![Réafficher une colonne masquée ou toutes les colonnes](gourbedit_v059.1.4-affichage-tableau-fiche-modele_008a.png)
+
+![Masquer une colonne sans supprimer ses données](gourbedit_v059.1.4-affichage-tableau-fiche-modele_008b.png)
 
 1. identifiez son en-tête ;
 2. cliquez sur l’icône représentée par un œil barré ;
@@ -266,6 +264,8 @@ Pour masquer une colonne :
 4. utilisez **Tout afficher** pour restaurer toutes les colonnes.
 
 Pour supprimer une colonne :
+
+![Supprimer une colonne](gourbedit_v059.1.4-affichage-tableau-fiche-modele_009.png)
 
 1. cliquez sur la croix rouge ou le bouton de suppression correspondant ;
 2. lisez la confirmation éventuelle ;
