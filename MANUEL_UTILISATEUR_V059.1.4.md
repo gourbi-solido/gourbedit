@@ -22,7 +22,7 @@
 
 ## 1. À quoi sert Gourbedit ?
 
-Gourbedit V059.1.4 est un éditeur visuel de fiches d’étude Solido au format HTML. Il lit une fiche existante, présente ses principaux contenus dans des formulaires spécialisés, puis permet de produire une fiche HTML mise à jour.
+Gourbedit V059.1.4 est un éditeur visuel de fiches d’étude de miniatures au format HTML. Il lit une fiche existante, présente ses principaux contenus dans des formulaires spécialisés, puis permet de produire une fiche HTML mise à jour.
 
 L’éditeur sépare le contenu en quatre rubriques principales :
 
@@ -31,7 +31,7 @@ L’éditeur sépare le contenu en quatre rubriques principales :
 3. Sections chronologiques, variantes et galeries photographiques.
 4. Pied de page et date de mise à jour.
 
-Le menu latéral permet d’aller directement à chacune d’elles. L’éditeur comprend également un mode **Aperçu** qui rend la fiche dans une iframe.
+Le menu latéral permet d’aller directement à chacune d’elles. L’éditeur comprend également un mode **Aperçu** qui permet de visualiser la fiche dans une iframe.
 
 Les changements doivent être enregistrés ou exportés pour devenir une nouvelle version du fichier HTML. L’aperçu sert à contrôler le résultat, pas à remplacer l’enregistrement.
 
@@ -39,7 +39,7 @@ Les changements doivent être enregistrés ou exportés pour devenir une nouvell
 
 ### 2.1 Écran d’accueil
 
-Au démarrage, l’éditeur affiche « **Bienvenue dans l’Éditeur Solido** » et indique qu’aucun fichier n’est chargé. Chargez une fiche de l’une des façons suivantes :
+Au démarrage, l’éditeur affiche « **Bienvenue dans l’Éditeur de fiches** » et indique qu’aucun fichier n’est chargé. Chargez une fiche de l’une des façons suivantes :
 
 1. **Glisser-déposer** : déposez un fichier `.html` ou `.htm` dans la fenêtre.
 2. **Menu `Fichier` → `Nouvelle fiche`** : démarrez une nouvelle fiche vierge.
@@ -56,7 +56,7 @@ Le menu déroulant **Fichier** contient les actions suivantes :
 - **Ouvrir un .html** : ouvre un fichier local.
 - **Ouvrir un fichier GitHub** : ouvre une fiche depuis le site GitHub configuré.
 - **Télécharger** : exporte la fiche HTML sur l’ordinateur.
-- **Sauver sur GitHub** : prépare une sauvegarde dans le dépôt configuré.
+- **Sauver sur GitHub** : prépare une sauvegarde dans le dépôt configuré. cette action nécessite une clef chiffrée.
 
 L’état du chargement apparaît dans la bannière centrale : `Fichier : aucun fichier chargé` avant ouverture, puis le nom du fichier chargé pendant l’utilisation.
 
@@ -65,7 +65,7 @@ L’état du chargement apparaît dans la bannière centrale : `Fichier : aucun 
 Les boutons **Édition** et **Aperçu** se trouvent immédiatement à droite du menu **Fichier**.
 
 - **Édition** : affiche les rubriques et les champs de modification.
-- **Aperçu** : affiche le rendu final dans une iframe.
+- **Aperçu** : affiche le rendu final dans une iframe avant sauvegarde.
 
 ## 3. Repères dans l’interface
 
