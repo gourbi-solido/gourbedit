@@ -2,7 +2,7 @@
 
 > Guide d’utilisation des quatre parties de la fiche d’étude : **1. En-tête et introduction**, **2. Tableau récapitulatif**, **3. Sections chronologiques, variantes et photos**, **4. Pied de page et date de mise à jour**.
 >
-> Manuel rédigé à partir de l’interface et des fonctions visibles dans `gourbedit_V059.1.4.html`. Les schémas d’écran ci-dessous sont des **maquettes explicatives**, et non des captures d’écran réelles.
+> Manuel construit à partir de l’interface de `gourbedit_V059.1.4.html`. Les captures réelles sont ajoutées progressivement aux vues de l’éditeur ; certaines vues peuvent encore être représentées provisoirement par une maquette textuelle.
 
 ## Sommaire
 
@@ -22,25 +22,16 @@
 
 ## 1. À quoi sert Gourbedit ?
 
-Gourbedit V059.1.4 est un éditeur visuel de fiches d’étude Solido au format HTML. Il lit une fiche existante, en présente les principaux contenus dans des formulaires spécialisés, puis permet de produire une fiche HTML mise à jour.
+Gourbedit V059.1.4 est un éditeur visuel de fiches d’étude Solido au format HTML. Il lit une fiche existante, présente ses principaux contenus dans des formulaires spécialisés, puis permet de produire une fiche HTML mise à jour.
 
-L’éditeur sépare le contenu en quatre rubriques principales. Le menu latéral permet de faire défiler la zone d’édition jusqu’à la rubrique voulue.
+L’éditeur sépare le contenu en quatre rubriques principales :
 
-```mermaid
-flowchart LR
-    A[Ouvrir ou créer une fiche HTML] --> B[1. En-tête et introduction]
-    B --> C[2. Tableau des variantes]
-    C --> D[3. Chronologie, variantes et photos]
-    D --> E[4. Pied de page]
-    E --> F[Aperçu réel]
-    F --> G[Enregistrer, télécharger ou publier]
-    C -. Références ID .-> D
-```
+1. En-tête et introduction.
+2. Tableau récapitulatif des variantes.
+3. Sections chronologiques, variantes et galeries photographiques.
+4. Pied de page et date de mise à jour.
 
-L’éditeur et la fiche produite sont deux vues différentes :
-
-- **Édition** : les champs et outils servent à modifier la fiche.
-- **Aperçu** : l’iframe montre le rendu de la fiche destinée au lecteur.
+Le menu latéral permet d’aller directement à chacune d’elles. L’éditeur comprend également un mode **Aperçu** qui rend la fiche dans une iframe.
 
 Les changements doivent être enregistrés ou exportés pour devenir une nouvelle version du fichier HTML. L’aperçu sert à contrôler le résultat, pas à remplacer l’enregistrement.
 
@@ -48,467 +39,465 @@ Les changements doivent être enregistrés ou exportés pour devenir une nouvell
 
 ### 2.1 Écran d’accueil
 
-Au démarrage, l’éditeur affiche un écran d’accueil et indique qu’aucun fichier n’est chargé. Chargez une fiche de l’une des façons suivantes :
+Au démarrage, l’éditeur affiche « **Bienvenue dans l’Éditeur Solido** » et indique qu’aucun fichier n’est chargé. Chargez une fiche de l’une des façons suivantes :
 
-1. **Glisser-déposer** : déposez un fichier `.html` ou `.htm` dans la fenêtre de Gourbedit.
-2. **Menu `Fichier` → `Ouvrir un .html`** : choisissez un fichier sur l’ordinateur.
-3. **Menu `Fichier` → `Ouvrir un fichier GitHub`** : saisissez ou sélectionnez une fiche publiée dans le dépôt configuré.
-4. **Menu `Fichier` → `Nouvelle fiche`** : démarrez une fiche vierge au lieu de charger une fiche existante.
+1. **Glisser-déposer** : déposez un fichier `.html` ou `.htm` dans la fenêtre.
+2. **Menu `Fichier` → `Nouvelle fiche`** : démarrez une nouvelle fiche vierge.
+3. **Menu `Fichier` → `Ouvrir un .html`** : choisissez un fichier sur l’ordinateur.
+4. **Menu `Fichier` → `Ouvrir un fichier GitHub`** : saisissez ou sélectionnez une fiche publiée sur le site configuré.
 
-Le dépôt d’un fichier affiche un voile de glisser-déposer et l’éditeur annonce qu’il chargera les données et photos. Les fichiers d’entrée acceptés par le sélecteur sont `.html` et `.htm`.
+Lorsqu’un fichier est glissé dans l’application, une zone de dépôt apparaît et annonce que les données et les photos seront chargées automatiquement.
 
-```text
-┌───────────────────────────────────────────────────────────────┐
-│ Fichier ▼       [ Édition ] [ Aperçu ]                       │
-├───────────────────────────────────────────────────────────────┤
-│                                                               │
-│                   Bienvenue dans l’Éditeur Solido             │
-│                                                               │
-│      Déposez un fichier .html ici, ou utilisez Fichier.       │
-│                                                               │
-└───────────────────────────────────────────────────────────────┘
-```
+### 2.2 Menu Fichier
 
-### 2.2 Vérifier le chargement
+Le menu déroulant **Fichier** contient les actions suivantes :
 
-Après l’ouverture, vérifiez le nom du fichier affiché dans l’en-tête de l’application. Parcourez les quatre rubriques : si le document source contient une partie absente ou une structure atypique, l’éditeur peut présenter un avertissement ou des champs vides. Ne concluez pas qu’une donnée a été supprimée avant d’avoir vérifié l’aperçu et le fichier exporté.
+- **Nouvelle fiche** : crée une fiche vierge.
+- **Ouvrir un .html** : ouvre un fichier local.
+- **Ouvrir un fichier GitHub** : ouvre une fiche depuis le site GitHub configuré.
+- **Télécharger** : exporte la fiche HTML sur l’ordinateur.
+- **Sauver sur GitHub** : prépare une sauvegarde dans le dépôt configuré.
 
-### 2.3 Navigation entre les rubriques
+L’état du chargement apparaît dans la bannière centrale : `Fichier : aucun fichier chargé` avant ouverture, puis le nom du fichier chargé pendant l’utilisation.
 
-Le menu latéral de l’éditeur propose les raccourcis suivants :
+### 2.3 Sélection du mode
 
-1. **En-tête & Intro** → partie 1.
-2. **Tableau récapitulatif** → partie 2.
-3. **Section(s) & Galerie(s)** → partie 3.
-4. **Bas de page & Forum** → partie 4.
+Les boutons **Édition** et **Aperçu** se trouvent immédiatement à droite du menu **Fichier**.
 
-Les liens de sections chronologiques sont également construits dans le panneau latéral lorsque des sections existent. Sur ordinateur, le bouton de réduction permet de gagner de la place ; les libellés disparaissent alors, mais les icônes de navigation restent accessibles. Sur petit écran, la barre latérale s’adapte à la largeur disponible.
+- **Édition** : affiche les rubriques et les champs de modification.
+- **Aperçu** : affiche le rendu final dans une iframe.
 
 ## 3. Repères dans l’interface
 
-```text
-┌──────────────────────────────────────────────────────────────────────────┐
-│ Fichier ▼   [Édition] [Aperçu]       Éditeur Visuel    nom-du-fichier    │
-├──────────────────┬───────────────────────────────────────────────────────┤
-│ RUBRIQUES        │  Zone d’édition défilante                             │
-│                  │                                                       │
-│ 1 En-tête/Intro  │  ┌─────────────────────────────────────────────────┐  │
-│ 2 Tableau        │  │ 1. Titre, Sous-titre & Introduction              │  │
-│ 3 Sections       │  │ Formulaires et contrôles de la rubrique active    │  │
-│ 4 Pied de page   │  └─────────────────────────────────────────────────┘  │
-│                  │                                                       │
-│ Sections créées  │  ┌─────────────────────────────────────────────────┐  │
-│                  │  │ 2. Tableau récapitulatif                         │  │
-│                  │  │ Outils de colonnes, tri, insertion et édition    │  │
-│                  │  └─────────────────────────────────────────────────┘  │
-└──────────────────┴───────────────────────────────────────────────────────┘
-```
+Après ouverture d’un fichier, l’éditeur conserve une zone noire ou sombre en haut de page avec les commandes principales. La partie centrale comprend :
 
-La fenêtre principale conserve un bandeau supérieur avec le menu **Fichier** et le sélecteur de mode **Édition / Aperçu**. En édition, le contenu est une longue page défilante ; les quatre boutons latéraux servent à atteindre rapidement chaque partie.
+- une barre latérale pour naviguer entre les quatre rubriques ;
+- une zone centrale défilante contenant les formulaires ;
+- un bloc latéral supplémentaire indiquant les sections chronologiques déjà créées ;
+- une barre centrée indiquant le nom du fichier chargé.
 
-Les infobulles natives de nombreux boutons apparaissent au survol. Elles sont aussi généralement consultables en donnant le focus au contrôle avec la touche `Tab`.
+Sur ordinateur, le menu latéral peut être réduit grâce au bouton situé près du titre « Rubriques de la fiche ». Sur petit écran, cette navigation devient horizontale ou s’adapte à la largeur disponible.
 
 ## 4. Partie 1 — Titre, sous-titre et introduction
 
 ### 4.1 Rôle de la partie
 
-Cette rubrique édite les éléments d’ouverture de la fiche : le titre d’onglet du navigateur, le sous-titre affiché sous le titre, le titre principal de l’étude et les paragraphes d’introduction.
+La partie 1 édite les éléments d’ouverture de la fiche :
 
-### 4.2 Maquette de l’écran
+- le titre de l’onglet du navigateur ;
+- le sous-titre du bandeau beige ;
+- le titre principal visible de l’étude ;
+- les paragraphes d’introduction.
 
-```text
-┌─────────────────────────────────────────────────────────────────┐
-│ 1. Titre, Sous-titre & Introduction                             │
-├─────────────────────────────────────────────────────────────────┤
-│ Titre de l’onglet navigateur     Sous-titre (bandeau beige)      │
-│ [Étude Réf. 46 …              ] [Étude chronologique …        ] │
-│                                                                 │
-│ Titre principal de l’étude (H1)                                 │
-│ [Étude Réf. 46 Rolls Royce Phantom III cabriolet fermé        ] │
-│                                                                 │
-│ Paragraphes d’introduction     [+ Source B. AZEMA] [+ Paragraphe]│
-│ 1. [Texte éditable........................................] [×] │
-│ 2. [Texte éditable........................................] [×] │
-└─────────────────────────────────────────────────────────────────┘
-```
+### 4.2 Champs principaux
 
-### 4.3 Champs du titre
+**Titre de l’onglet navigateur**
 
-- **Titre de l’onglet navigateur** : texte affiché dans l’onglet du navigateur et utilisé comme titre HTML du document exporté. Il peut inclure la référence et le modèle.
-- **Sous-titre (bandeau beige)** : courte ligne de contexte sous le titre principal. Exemple : « Étude chronologique des conditionnements ».
-- **Titre principal de l’étude (H1)** : titre visible en tête de la fiche publiée. Il identifie l’étude pour le lecteur.
+Ce texte devient le `<title>` de la fiche exportée. Il doit identifier clairement l’étude dans un onglet du navigateur. Exemple : `Étude Réf. 46 Rolls Royce Phantom III`.
 
-Le titre d’onglet et le H1 sont distincts : modifier l’un ne remplace pas l’autre. Renseignez les deux pour éviter un onglet générique et une page sans titre.
+**Sous-titre (bandeau beige)**
 
-### 4.4 Paragraphes d’introduction
+Ce texte apparaît sous le titre principal dans un bandeau clair. Il peut décrire la nature de l’étude, sa périodicité ou son niveau de mise à jour.
 
-Chaque paragraphe dispose de sa propre zone de texte. Le contenu peut être saisi ou modifié indépendamment des autres paragraphes.
+**Titre principal de l’étude (H1)**
 
-- **`+ Ajouter un paragraphe`** crée une zone de texte vide.
-- **`+ Insérer Source B. AZEMA`** ajoute une mention préremplie : `Source : 'Les jouets Solido 1957-1991' B. AZEMA`, avec le titre de l’ouvrage en italique dans le HTML généré.
-- **Bouton de suppression** à droite du paragraphe : retire ce paragraphe de l’introduction.
-- L’ordre affiché dans la liste est l’ordre de lecture dans la fiche produite.
+Ce titre est affiché en tête de la page produite. Il peut être plus complet que le titre d’onglet. Exemple : `Étude Réf. 46 Rolls Royce Phantom III cabriolet fermé`.
 
-Le champ de paragraphe accepte du HTML selon l’indication de l’interface. Par exemple, `<i>texte</i>` permet l’italique et `<strong>texte</strong>` le gras. Gardez les balises simples et équilibrées ; en cas de doute, contrôlez toujours le résultat dans **Aperçu**.
+Les trois titres sont indépendants : modifier l’un ne remplace pas automatiquement les autres.
 
-### 4.5 Procédure de rédaction
+### 4.3 Paragraphes d’introduction
 
-1. Remplissez le titre d’onglet.
-2. Saisissez le sous-titre.
-3. Rédigez le H1 de la fiche.
-4. Ajoutez les paragraphes dans l’ordre souhaité.
-5. Insérez la mention de source avec le bouton prévu, puis vérifiez son libellé.
-6. Passez en aperçu pour vérifier les retours à la ligne, les accents et le formatage.
+Chaque paragraphe possède :
 
-**Conseil éditorial :** placez dans l’introduction le contexte général de l’étude et ses sources. Réservez les détails propres à une variante pour les colonnes du tableau et les blocs de la partie 3.
+- un numéro dans la liste ;
+- une zone de texte de deux lignes ou davantage ;
+- un bouton rouge de suppression avec une corbeille.
+
+Les deux boutons d’ajout sont situés au-dessus de la liste :
+
+- **`+ Ajouter un paragraphe`** crée une zone vide.
+- **`+ Insérer Source B. AZEMA`** ajoute : `Source : <i>'Les jouets Solido 1957-1991'</i> B. AZEMA`.
+
+Les zones acceptent du HTML limité. `<i>texte</i>` produit de l’italique, `<strong>texte</strong>` du gras et `<br>` un retour forcé. Vérifiez les balises dans l’aperçu.
+
+### 4.4 Procédure recommandée
+
+1. Modifiez le titre d’onglet.
+2. Modifiez le sous-titre.
+3. Modifiez le H1.
+4. Ajoutez les paragraphes dans l’ordre voulu.
+5. Insérez la source B. AZEMA si elle est appropriée.
+6. Supprimez les paragraphes obsolètes.
+7. Passez en **Aperçu** pour contrôler l’apparence finale.
 
 ## 5. Partie 2 — Tableau récapitulatif des variantes
 
-### 5.1 Rôle et structure
+### 5.1 Rôle de la partie
 
-Le tableau synthétise les variantes. Dans l’éditeur, ses cellules sont modifiables directement et les cellules fusionnées sur plusieurs lignes sont représentées par des contrôles dédiés. La structure de colonnes dépend du document chargé ; la fenêtre de standardisation, elle, compare le tableau au modèle standard de 29 colonnes.
+Le tableau synthétise les variantes. Ses cellules sont modifiables directement. Les colonnes, les lignes, les fusions, l’insertion et la position des cellules dépendent du fichier chargé.
+
+Une Réf. ID est la clé principale de correspondance avec les sections chronologiques de la partie 3. Évitez les différences d’orthographe entre le tableau et les chapitres.
+
+### 5.2 Barre d’outils du tableau
 
 ```text
-┌───────────────────────────────────────────────────────────────────────────┐
-│ 2. Tableau récapitulatif des variantes                                    │
-├───────────────────────────────────────────────────────────────────────────┤
-│ [Colonnes (x/y)] [Trier par Réf. ID]  ▲ Insérer à position 3 sur 12 ▼ [▶]│
-│ ┌────────┬───────────┬──────────────┬──────────┬──────────┬───────────┐  │
-│ │Actions │ Réf.      │ Réf. ID      │ Condition│ Véhicule │ Remarques │  │
-│ ├────────┼───────────┼──────────────┼──────────┼──────────┼───────────┤  │
-│ │ 📋 ↑ ↓ │ 46        │ 46-01A       │ BAOT-IVa │ Rolls…   │ …         │  │
-│ │ 📋 ↑ ↓ │ ↳ fusion  │ 46-01B       │ ↳ fusion │ ↳ fusion │ …         │  │
-│ └────────┴───────────┴──────────────┴──────────┴──────────┴───────────┘  │
-└───────────────────────────────────────────────────────────────────────────┘
+[Colonnes (x/y)] [Trier par Réf. ID croissant]
+[▲] Insérer à la position [N] sur [M] [▼] [▶ Insérer]
 ```
 
-Le schéma est simplifié : les intitulés réels des colonnes et le nombre de colonnes dépendent du fichier chargé. Faites défiler horizontalement si toutes les colonnes ne tiennent pas dans la fenêtre.
+**Colonnes (x/y)**
 
-### 5.2 Modifier le contenu d’une cellule
+Ce bouton ouvre ou ferme le gestionnaire des colonnes. Le compteur indique le nombre de colonnes actuellement visibles sur le nombre total.
 
-Cliquez dans une cellule et éditez son contenu. Les champs longs — par exemple conditionnement, véhicule, remarques ou contenu multiligne — peuvent être présentés sous forme de zones de texte. Les autres cellules utilisent un champ plus compact. Les modifications portent sur le tableau de la fiche actuellement chargée.
+**Trier par Réf. ID croissant**
 
-La colonne **Réf. ID** sert de repère central pour identifier une variante et la relier aux chapitres chronologiques. Veillez à garder les mêmes références dans le tableau et dans les sections de la partie 3, surtout si les liens vers les chapitres sont activés.
+Ce bouton trie les lignes selon la colonne reconnue comme Réf. ID. Utilisez-le après avoir vérifié que les identifiants sont complets.
 
-### 5.3 Colonnes : affichage et organisation
+**Boutons ▲ et ▼**
 
-Le bouton **Colonnes (x/y)** ouvre le panneau de visibilité des colonnes.
+Ils déplacent la position d’insertion avant ou après une ligne. Le compteur indique où une nouvelle ligne ou une ligne copiée sera placée.
 
-- Chaque colonne peut être affichée ou masquée via la liste de cases à cocher.
-- **Masquer les colonnes vides** masque celles dont toutes les cellules sont vides.
-- **Tout afficher** réaffiche toutes les colonnes.
-- **Fermer** replie le panneau.
-- Le compteur indique le nombre de colonnes affichées parmi le total.
+**Bouton Insérer**
 
-Une colonne masquée est conservée dans les données du fichier, mais elle n’apparaît pas dans le tableau visible. Avant l’export, vérifiez ce choix : une colonne que vous souhaitez voir dans la fiche finale doit être réaffichée.
+L’action dépend de l’état du presse-papiers :
 
-Les en-têtes de colonne sont éditables. Dans l’interface, des commandes associées à l’en-tête peuvent aussi servir à gérer ou réorganiser les colonnes. Une suppression de colonne est une opération destructive sur son contenu : vérifiez la confirmation avant de la valider.
+- sans ligne copiée : insère une ligne vide ;
+- avec une ligne copiée : colle cette ligne à la position choisie.
 
-### 5.4 Trier les lignes
+### 5.3 Affichage, masquage et suppression des colonnes
 
-**Trier par Réf. ID croissant** remet les lignes en ordre croissant d’après leur référence ID. Vérifiez le résultat après le tri, notamment si l’ordre initial racontait une chronologie particulière. Un tri par identifiant n’est pas nécessairement un tri par date de production.
+Chaque en-tête contient des commandes permettant de :
 
-### 5.5 Ajouter et insérer une ligne
+- déplacer la colonne vers la gauche ;
+- déplacer la colonne vers la droite ;
+- masquer la colonne ;
+- supprimer la colonne ;
+- modifier le libellé de la colonne ;
+- gérer une éventuelle fusion ou liaison vers les chapitres.
 
-La barre d’insertion comprend :
+Ces opérations sont différenciées visuellement :
 
-- les boutons **▲ / ▼** qui déplacent la position d’insertion ;
-- le compteur **Insérer à la position N sur M** ;
-- le bouton d’action qui ajoute une ligne vide à cette position, ou colle une ligne copiée si le presse-papiers de ligne est actif ;
-- un indicateur rouge dans le tableau, déplaçable à la souris ou au pavé tactile, qui matérialise la position.
+- l’icône de déplacement est représentée par les flèches bleues ou l’anneau rouge ;
+- l’icône masquée ressemble à un œil barré ;
+- l’icône supprimée ressemble à une croix rouge ;
+- le bouton de la corbeille agit sur la ligne et non sur la colonne.
 
-Le numéro de position correspond à un point d’insertion entre des lignes : une position au début insère avant la première ligne ; la position en fin ajoute après la dernière. Après insertion, l’éditeur place le curseur dans la cellule de référence ID lorsque possible.
+Après masquage d’une ou plusieurs colonnes, une barre peut apparaître à côté du bouton **Colonnes** avec un texte comme :
 
-Pour insérer : choisissez le point d’insertion, vérifiez l’indicateur rouge, puis cliquez sur **Insérer**. Renseignez toutes les colonnes nécessaires avant d’ajouter des fusions.
+```text
+[Colonnes masquées (1): + SÉRIE] [Tout afficher]
+```
 
-### 5.6 Copier, coller, déplacer et supprimer une ligne
+Le libellé **SÉRIE** indique précisément une colonne masquée. Cette barre permet :
 
-Les commandes d’action d’une ligne permettent, selon la ligne et l’état du presse-papiers :
+- de retrouver rapidement la colonne masquée ;
+- de réafficher toutes les colonnes grâce à **Tout afficher**.
 
-- **📋 Copier** : mémoriser les données de la ligne afin de les coller à une position choisie ;
-- **Coller** : insérer la ligne copiée à la position d’insertion ;
-- **↑ / ↓** : déplacer la ligne vers le haut ou vers le bas ;
-- **✕** : supprimer la ligne.
+Le masquage ne supprime pas la colonne. Il retire seulement son affichage du tableau visible. Les données restent conservées dans le fichier interne tant qu’elles ne sont pas supprimées.
 
-Après un déplacement ou une suppression, contrôlez les fusions et les associations de références. L’insertion et la réorganisation peuvent modifier le contexte des lignes fusionnées.
+Pour masquer une colonne :
 
-### 5.7 Cellules fusionnées (rowspan)
+1. identifiez son en-tête ;
+2. cliquez sur l’icône représentée par un œil barré ;
+3. vérifiez la barre « Colonnes masquées » ;
+4. utilisez **Tout afficher** pour restaurer toutes les colonnes.
 
-Les colonnes communes à plusieurs variantes peuvent être fusionnées, par exemple une référence générale, un conditionnement ou un véhicule identique. Le bouton de fusion associé à la cellule active ou inactive cette continuité.
+Pour supprimer une colonne :
 
-Une fusion affiche une valeur commune pour plusieurs lignes dans la fiche générée. Après une insertion, un déplacement ou une suppression dans le groupe, inspectez la fusion : il faut vérifier que la cellule commune couvre toujours les bonnes variantes et que le début du groupe n’est pas fusionné par erreur.
+1. cliquez sur la croix rouge ou le bouton de suppression correspondant ;
+2. lisez la confirmation éventuelle ;
+3. confirmez uniquement si toute la colonne est devenue inutile ;
+4. vérifiez l’aperçu et les référentiels utilisant cette colonne.
 
-### 5.8 Standardiser le tableau au modèle
+Une suppression peut effacer son contenu dans toutes les lignes. Elle est plus destructive qu’un simple masquage.
 
-L’éditeur comporte une modale de standardisation par rapport à `MODELE_ETUDE_VIERGE.html`. Elle sert à comparer la structure du tableau ouvert au modèle de 29 colonnes et à associer les colonnes existantes aux colonnes attendues.
+### 5.4 Pavé rouge de position
 
-La modale propose notamment :
+Le pavé ou anneau rouge placé à l’extrême gauche du tableau représente la ligne ou la position d’insertion. Il peut être déplacé avec la souris ou le pavé tactile.
 
-- un contrôle spécifique des **7 éléments de construction du Réf. ID** ;
-- un résumé des différences entre le tableau actuel et le modèle ;
-- un tableau de correspondance : colonne standard, état actuel et colonne source à associer ;
-- un champ facultatif de code **FABRICANT** (exemple `SOL`) ;
-- un champ facultatif de code **SÉRIE** (exemple `100`) ;
-- l’option d’extraire **ID**, **Rang** et **Sous rang** depuis une Réf. ID existante ;
-- l’option de masquer les nouvelles colonnes techniques restées vides ;
-- une commande de réinitialisation du mapping automatique.
+Pour l’utiliser :
 
-**Procédure prudente :**
+1. pointez sur l’anneau rouge ;
+2. maintenez le bouton de la souris ;
+3. déplacez la ligne rouge verticalement ;
+4. relâchez à la hauteur souhaitée ;
+5. cliquez sur **Insérer** ou utilisez l’insertion contextuelle.
 
-1. Lisez le résumé des différences.
-2. Vérifiez chaque correspondance ; ne vous fiez pas uniquement au mapping automatique.
-3. Complétez les codes fabricant et série uniquement si leur valeur est connue.
-4. Choisissez si les segments ID/rang/sous-rang doivent être extraits.
-5. Examinez les alertes, en particulier celles qui évoquent le Réf. ID ou GOURBIGEST.
-6. Lancez la standardisation uniquement si le résultat prévu est compris.
-7. Contrôlez le tableau et l’aperçu après migration.
+À proximité de l’indicateur, une infobulle explique l’action attendue : déplacer la position d’insertion, insérer une nouvelle colonne avant ou après une colonne, ou masquer cette colonne.
 
-Annuler la standardisation laisse le tableau tel quel ; un rappel de conformité peut réapparaître au moment d’une sauvegarde. Dans ce cas, les choix proposés permettent d’annuler l’opération, de standardiser ou de poursuivre sans standardiser, selon les boutons affichés.
+### 5.5 Déplacement des colonnes
+
+Les flèches bleues placées sous un titre permettent de déplacer la colonne.
+
+- flèche gauche : déplacer la colonne vers la gauche ;
+- flèche droite : déplacer la colonne vers la droite ;
+- anneau rouge de déplacement : peut montrer une cible après une opération de glisser-déposer ou une flèche d’insertion.
+
+Avant de déplacer une colonne, vérifiez que les cellules restent cohérentes avec leur nouvel en-tête. Certaines fonctions de correspondance, notamment les références ID, peuvent être liées au rôle reconnu d’une colonne.
+
+### 5.6 Insertion de colonnes
+
+Une colonne peut être insérée avant ou après une autre colonne.
+
+Procédure normale :
+
+1. pointez sur l’anneau rouge affiché près de la colonne cible ;
+2. lisez l’infobulle, par exemple « Insérer une nouvelle colonne avant celle-ci » ou « après celle-ci » ;
+3. cliquez sur la commande proposée ;
+4. saisissez le titre de la nouvelle colonne ;
+5. renseignez les cellules correspondantes.
+
+Une colonne ajoutée est vide au départ. Sa suppression ou son masquage ne doit pas être confondu avec sa suppression du contenu de tout le tableau.
+
+### 5.7 Insertion et gestion des lignes
+
+Dans la partie supérieure du tableau :
+
+- les boutons ▲ et ▼ changent la position d’insertion ;
+- le nombre après « sur » indique le nombre maximal de positions ;
+- **Insérer** crée la ligne ou colle une ligne copiée.
+
+La ligne nouvellement créée est placée avant la ligne dont l’indicateur rouge indique la position. Après l’insertion, le champ Réf. ID peut recevoir automatiquement le focus.
+
+Dans la colonne **Actions**, les commandes peuvent afficher :
+
+- une corbeille pour supprimer une ligne ;
+- des flèches pour monter ou descendre ;
+- une icône de copie pour copier une ligne ;
+- une commande de collage à la position voulue.
+
+Déplacez une ligne avec les flèches seulement après avoir vérifié les fusions du groupe. Vérifiez notamment que les cellules fusionnées continuent de couvrir les bonnes variantes.
+
+### 5.8 Cellules fusionnées
+
+Les colonnes communes à plusieurs lignes peuvent être fusionnées. Dans le tableau, une fusion affiche généralement une valeur grisée sur les lignes suivantes et désactive leur édition directe.
+
+Pour retirer une fusion, utilisez le bouton associé à la colonne ou à la cellule concernée. Après toute insertion ou suppression, contrôlez :
+
+- que la première ligne du groupe conserve sa valeur ;
+- que toutes les lignes du groupe sont encore couvertes ;
+- qu’une nouvelle ligne ne reste pas hors du groupe ;
+- que les références n’ont pas été déplacées avec une valeur fusionnée.
+
+### 5.9 Standardisation du tableau
+
+L’éditeur peut standardiser le tableau selon `MODELE_ETUDE_VIERGE.html`. Cette fonction permet d’associer les colonnes visibles ou existantes aux 29 colonnes du modèle standard.
+
+La modale présente notamment :
+
+- une vérification des 7 éléments utilisés pour construire la Réf. ID ;
+- un résumé des différences ;
+- une table de correspondance des colonnes ;
+- les champs facultatifs FABRICANT et SÉRIE ;
+- les options d’extraction de l’ID, du Rang et du Sous-rang ;
+- une option pour masquer les nouvelles colonnes techniques restées vides ;
+- une alerte lorsqu’une association peut affecter GOURBIGEST.
+
+Avant confirmation :
+
+1. vérifiez chaque colonne correspondante ;
+2. saisissez les codes FABRICANT et SÉRIE uniquement si ils sont connus ;
+3. vérifiez l’extraction automatique de l’ID, du Rang et du Sous-rang ;
+4. examinez les colonnes techniquement ajoutées ;
+5. lancez ou annulez la standardisation selon le résultat attendu ;
+6. contrôlez l’aperçu après application.
 
 ## 6. Partie 3 — Sections chronologiques, variantes et photos
 
 ### 6.1 Hiérarchie des contenus
 
-La partie 3 transforme les références du tableau en contenu éditorial organisé. Une section correspond généralement à une période ou à un type de boîte ; elle contient un ou plusieurs blocs ; chaque bloc contient des variantes ; chaque variante peut comporter une ou plusieurs galeries.
+La partie 3 organise le contenu éditorial autour de quatre niveaux :
 
-```mermaid
-flowchart TD
-    S[Section chronologique\nTitre + badge de date] --> B[Bloc / conditionnement\nNom + dates + référence de groupe]
-    B --> V1[Variante A\nTitre + sous-titre]
-    B --> V2[Variante B\nTitre + sous-titre]
-    V1 --> G1[Galerie 1\nLégende + photos]
-    V1 --> G2[Galerie 2\nDétail optionnel + photos]
-    V2 --> G3[Galerie 1\nLégende + photos]
-```
+1. une section chronologique ;
+2. un bloc ou conditionnement ;
+3. une variante ;
+4. une ou plusieurs galeries photographiques.
 
-```text
-┌───────────────────────────────────────────────────────────────────────┐
-│ 3. Sections Chronologiques, Variantes & Photos                        │
-│ [Chapitres auto] [Récap variantes] [+ Nouvelle Section]               │
-├───────────────────────────────────────────────────────────────────────┤
-│ SECTION : Réf. 46 — boîte vitrine BAOT-IVa     [dates] [↑ ↓ Supprimer]│
-│  ├─ BLOC : BAOT-IVa / période / Réf. ID groupe                        │
-│  │   ├─ VARIANTE : Réf. ID : 46-01A / couleur…                        │
-│  │   │   └─ Galerie (3 photos) [légende] [+ Ajouter des photos (URL)] │
-│  │   └─ VARIANTE : Réf. ID : 46-01B / couleur…                        │
-│  └─ [+ Ajouter un bloc] [+ Ajouter une variante]                      │
-└───────────────────────────────────────────────────────────────────────┘
-```
+### 6.2 Nouvelle section
 
-### 6.2 Créer une section chronologique
+**`+ Nouvelle Section`** crée une section avec :
 
-Cliquez sur **`+ Nouvelle Section`**. Une nouvelle section est créée avec un premier bloc, une variante et une galerie vide afin de fournir une structure de départ.
+- un titre vide ;
+- un éventuel badge de date ;
+- un bloc initial ;
+- une variante initiale ;
+- une galerie vide.
 
-Renseignez le titre de la section et, si pertinent, son badge de date. Exemples : `Réf. 46 : boîte vitrine bordeaux BAOT-IVa` et `12-1976 / 08-1978`. Utilisez les commandes de déplacement pour réordonner les sections ; supprimez une section uniquement après avoir vérifié tout son contenu.
+Complétez les champs puis vérifiez la section dans l’aperçu.
 
-Les liens de sections générés dans la navigation latérale permettent ensuite de rejoindre directement un chapitre.
+### 6.3 Section, bloc et variante
 
-### 6.3 Blocs et conditionnements
+Une section comporte :
 
-Un bloc représente le niveau intermédiaire, souvent un type d’emballage ou un groupe de variantes. Les champs disponibles dans les structures décrites par l’éditeur incluent le nom du bloc, ses dates, une référence de groupe et la date associée au groupe.
+- un champ de titre ;
+- un champ de badge de date ;
+- des boutons pour monter ou descendre la section ;
+- un bouton de suppression ;
+- un ou plusieurs blocs.
 
-- **Ajouter un bloc / sous-boîte** ajoute un nouveau groupe dans la section.
-- Les champs de référence de groupe et de période identifient le groupe, par exemple `Réf. ID : 46-01(x)` et `(12-1976 / 08-1978)`.
-- **Supprimer le bloc** retire le groupe et ses variantes : contrôlez son contenu avant confirmation.
+Un bloc comporte un nom, une période, une référence de groupe et sa date. Il peut contenir plusieurs variantes.
 
-Selon la structure de la fiche chargée, l’interface peut distinguer un bloc standard d’une présentation simplifiée/à plat. Conservez le type de bloc déjà utilisé si vous modifiez une fiche existante, sauf si vous souhaitez volontairement changer sa présentation.
+Une variante contient :
 
-### 6.4 Variantes
+- un titre, souvent une Réf. ID ;
+- un sous-titre descriptif ;
+- une galerie ou plusieurs sous-galeries.
 
-Une variante comprend généralement :
+Les boutons permettent d’ajouter ou supprimer un bloc, une variante ou une galerie.
 
-- **Titre**, souvent la référence ID, par exemple `Réf. ID : 46-01A` ;
-- **Sous-titre**, pour une précision descriptive, par exemple couleur de carrosserie et de châssis ;
-- une ou plusieurs galeries associées.
+### 6.4 Chapitres automatiques
 
-**Ajouter une variante** crée une variante sœur dans le même bloc, avec une galerie initiale vide. **Supprimer la variante** retire aussi les galeries qui lui appartiennent. Faites correspondre exactement son identifiant au tableau récapitulatif.
+**`Chapitres auto (par Réf. ID)`** crée les chapitres correspondant aux références ID du tableau qui n’en ont pas encore. Il établit aussi les liens vers ces chapitres.
 
-### 6.5 Galeries et sous-galeries
+Après exécution :
 
-Une variante peut contenir plusieurs galeries. Elles servent à séparer les vues principales d’un détail, comme un socle, une boîte ou un élément particulier.
+- vérifiez le titre de chaque chapitre ;
+- vérifiez sa période ;
+- vérifiez la correspondance exacte avec la Réf. ID ;
+- complétez les textes descriptifs et les galeries.
 
-- **Légende de galerie** : sous-titre affiché avant les photos, par exemple `Détail du socle`.
-- **`+ Ajouter une galerie` / sous-galerie** : ajoute un groupe distinct d’images.
-- **Supprimer la galerie** : retire cette galerie et son contenu.
-- La liste montre le nombre de photos contenues dans la galerie.
+**`Récap variantes`** actualise les champs récapitulatifs à partir des informations du tableau. Vérifiez les textes générés : une mise à jour automatique ne vérifie pas l’exactitude historique.
 
-Une galerie avec une légende descriptive améliore la compréhension, mais ne remplace pas la légende de chaque image dans le diaporama.
+### 6.5 Ajout de photos
 
-### 6.6 Ajouter des photos par URL
+**`+ Ajouter des photos (URL)`** ouvre une modale contenant :
 
-Le bouton **`+ Ajouter des photos (URL)`** ouvre une modale. Elle comprend :
+- un champ de légende commune ;
+- une zone avec une URL d’image par ligne ;
+- les boutons Annuler et Ajouter.
 
-1. **Légende commune** : texte prérempli ou saisi pour le diaporama de la série.
-2. **Liens d’images** : collez une URL directe par ligne.
-3. **Ajouter ces photos** : valide l’ajout à la galerie courante.
-4. **Annuler / fermer** : abandonne l’ajout.
+Utilisez uniquement des adresses menant directement à une image. Après ajout, vérifiez :
 
-Des liens directs vers des fichiers image sont attendus. La modale cite les liens Postimg de la forme `https://i.postimg.cc/...jpg`. Vérifiez qu’une adresse ouvre bien l’image elle-même et qu’elle ne contient ni espace superflu ni texte d’accompagnement.
+- la vignette ;
+- la légende du diaporama ;
+- le nombre de photos ;
+- l’ordre des vues.
 
-Après ajout, vérifiez le nombre d’images et la miniature. Une image hébergée sur un site externe nécessite une connexion et peut ne plus être disponible si l’hébergeur change le lien.
-
-### 6.7 Légendes et ordre des photos
-
-Chaque photo peut avoir une légende de diaporama. Les commandes de la vignette permettent, selon l’interface, de modifier cette légende, déplacer la photo dans la galerie ou la retirer. L’ordre visuel de la galerie devient l’ordre du diaporama : placez les vues de manière logique, puis prévisualisez-les.
-
-### 6.8 Chapitres automatiques et récapitulatifs
-
-- **`Chapitres auto (par Réf. ID)`** crée les chapitres correspondant aux Réf. ID présentes dans le tableau et dépourvues de chapitre, puis établit les liens du tableau vers ces chapitres. Il vise à éviter la création manuelle répétitive ; relisez ensuite titres, périodes, blocs et contenu photographique généré.
-- **`Récap variantes`** actualise les récapitulatifs de variantes à partir des cellules renseignées du tableau. Utilisez-le après les changements de données du tableau, puis vérifiez que le texte obtenu est exact et lisible.
-
-Ces opérations automatisent une partie de la structure, pas la validation historique : les dates, les couleurs et les légendes restent à contrôler.
+Une photo peut être déplacée ou supprimée depuis sa vignette dans l’éditeur. Une galerie vide ne doit pas être utilisée comme si elle contenait déjà des images.
 
 ## 7. Partie 4 — Pied de page et date de mise à jour
 
-### 7.1 Champs de la partie
+### 7.1 Champs
 
-Cette rubrique édite trois valeurs :
+- **Nom du forum / lien** : libellé visible du lien.
+- **URL du sujet sur le forum** : URL complète du fil concerné.
+- **Mention de mise à jour** : texte situé en bas à droite de la fiche, par exemple `(mise à jour le 11/11/2026)`.
 
-- **Nom du forum / lien** : nom visible du forum ou de la communauté de référence, par exemple `Le Gourbi Solido`.
-- **URL du sujet sur le forum** : adresse vers le fil précis auquel le lecteur peut se référer. Utilisez une URL complète, commençant par `https://`.
-- **Mention de mise à jour** : texte affiché en bas à droite, par exemple `(mise à jour le 11/11/2026)`.
+### 7.2 Résultat
 
-```text
-┌─────────────────────────────────────────────────────────────────┐
-│ 4. Pied de page & Date de mise à jour                           │
-├─────────────────────────────────────────────────────────────────┤
-│ Nom du forum / lien            URL du sujet sur le forum         │
-│ [Le Gourbi Solido           ]  [https://…                      ] │
-│                                                                 │
-│ Mention de mise à jour (en bas à droite)                        │
-│ [(mise à jour le JJ/MM/AAAA)                                  ] │
-└─────────────────────────────────────────────────────────────────┘
-```
+Dans la fiche exportée :
 
-### 7.2 Résultat dans la fiche publiée
+- le nom devient le texte du lien, ou reste un nom sans lien si l’URL est absente ;
+- l’URL devient la destination du lien ;
+- la mention de mise à jour apparaît dans un paragraphe aligné à droite.
 
-L’export HTML place les mentions documentaires dans le pied de page. Si la fiche source contient déjà un paragraphe de note et un lien de forum, les valeurs saisies servent à mettre à jour le libellé et l’adresse du lien. Si aucune URL n’est renseignée, le nom du forum peut être produit comme texte non cliquable. La date de mise à jour est rendue séparément en bas de page.
-
-Avant la publication :
-
-1. cliquez le lien dans l’aperçu pour vérifier sa destination ;
-2. vérifiez le nom affiché ;
-3. contrôlez la date, son format et sa cohérence avec la mise à jour réelle ;
-4. vérifiez que la note documentaire d’origine n’a pas été involontairement remplacée.
+Vérifiez dans l’aperçu que le lien ouvre la bonne page et que la date correspond à la dernière modification réelle.
 
 ## 8. Aperçu, enregistrement et export
 
-### 8.1 Aperçu réel
+### 8.1 Aperçu
 
-Cliquez sur **Aperçu** pour afficher le rendu HTML dans l’iframe intégrée. Cet aperçu permet de contrôler le titre, le tableau, les chapitres, les galeries et le pied de page tels qu’ils seront présentés au lecteur. Revenez à **Édition** pour poursuivre.
+Le bouton **Aperçu** affiche la fiche dans une iframe. Contrôlez :
 
-### 8.2 Menu Fichier
+- le titre ;
+- le sous-titre ;
+- le tableau ;
+- les rubriques chronologiques ;
+- les galeries ;
+- les liens ;
+- le pied de page.
 
-Le menu **Fichier** regroupe les actions de gestion du document :
+### 8.2 Enregistrement
 
-- **Nouvelle fiche** : initialise une nouvelle fiche vierge ; vérifiez les confirmations si des modifications ne sont pas sauvegardées.
-- **Ouvrir un .html** : ouvre un document local.
-- **Ouvrir un fichier GitHub** : parcourt ou ouvre un fichier HTML du site configuré.
-- **Enregistrer** : commande d’enregistrement dans le fichier d’origine lorsqu’elle est disponible ; le raccourci indiqué est `Ctrl+S`.
-- **Télécharger** : exporte la fiche HTML sous un nom choisi et propose l’enregistrement sur l’ordinateur.
-- **Sauver sur GitHub** : envoie la fiche au dépôt configuré. Cette action peut demander un jeton GitHub disposant des droits nécessaires.
+Le menu **Fichier** propose :
 
-L’enregistrement direct peut dépendre des permissions du navigateur et de la façon dont le fichier a été ouvert. Le téléchargement est la solution de repli explicite pour conserver une copie locale.
+- **Enregistrer** : enregistrer dans le fichier d’origine lorsque cela est disponible ;
+- **Télécharger** : choisir le nom du fichier HTML à exporter ;
+- **Sauver sur GitHub** : envoyer le résultat dans le dépôt configuré.
 
-### 8.3 Modale de téléchargement HTML
+Une alerte de conformité peut apparaître avant une sauvegarde si le tableau diffère du modèle standard. Elle permet d’annuler, de standardiser ou parfois de poursuivre selon les choix affichés.
 
-La modale demande un nom de fichier sans extension, par exemple `46_rolls-royce`, puis ajoute `.html`. Choisissez un nom simple et reconnaissable ; évitez d’écraser la fiche originale tant que la nouvelle version n’a pas été vérifiée.
-
-### 8.4 Publication sur GitHub
-
-La fonction GitHub du code fourni cible le dépôt configuré et peut demander un jeton d’accès personnel (PAT). Un jeton est un secret : ne le partagez pas, ne l’insérez pas dans le manuel ou dans une fiche publique, et limitez ses permissions au strict nécessaire. Vérifiez le dépôt, le nom du fichier et la branche affichés dans la modale avant l’envoi.
-
-Un avertissement de conformité peut apparaître avant l’enregistrement, le téléchargement ou la publication. Il signale les différences de structure avec le modèle standard. Lisez le résumé avant de choisir de standardiser ou de poursuivre sans standardisation.
+Avant un téléchargement, saisissez un nom sans extension. Le suffixe `.html` est ajouté par l’éditeur.
 
 ## 9. Scénario de travail conseillé
 
-```mermaid
-sequenceDiagram
-    actor U as Utilisateur
-    participant E as Éditeur V059.1.4
-    participant P as Aperçu
-    participant F as Fichier exporté
-    U->>E: Ouvre la fiche HTML
-    U->>E: Corrige titre et introduction (partie 1)
-    U->>E: Vérifie colonnes, lignes et Réf. ID (partie 2)
-    U->>E: Met à jour chapitres, variantes et galeries (partie 3)
-    U->>E: Met à jour forum et date (partie 4)
-    U->>P: Contrôle le rendu complet
-    P-->>U: Corriger si nécessaire
-    U->>E: Télécharger ou enregistrer
-    E->>F: Produit la fiche HTML finale
-```
+1. Ouvrez une fiche existante.
+2. Vérifiez les parties 1 à 4.
+3. Corrigez les titres et l’introduction.
+4. Vérifiez les colonnes, les Réf. ID, les fusions et l’ordre du tableau.
+5. Complétez les sections chronologiques.
+6. Vérifiez les variantes et les galeries.
+7. Renseignez le forum et la date.
+8. Ouvrez l’aperçu.
+9. Corrigez les anomalies.
+10. Téléchargez, enregistrez ou publiez la fiche.
 
-**Liste de contrôle avant export :**
+Liste de contrôle :
 
-- [ ] Le bon fichier source est chargé.
-- [ ] Le titre d’onglet, le sous-titre et le H1 sont cohérents.
-- [ ] Les paragraphes d’introduction sont complets et dans le bon ordre.
-- [ ] Les références ID du tableau sont uniques et correctement écrites.
-- [ ] Les fusions correspondent aux groupes réellement communs.
-- [ ] Les colonnes nécessaires sont visibles dans le résultat.
-- [ ] Les lignes sont dans l’ordre souhaité.
-- [ ] Chaque ligne importante du tableau a le chapitre attendu.
-- [ ] Les variantes, dates, récapitulatifs et légendes sont relus.
-- [ ] Les liens d’images fonctionnent et les photos sont dans le bon ordre.
-- [ ] Le lien du forum et la date sont exacts.
-- [ ] L’aperçu a été parcouru du début à la fin.
-- [ ] Le fichier exporté a un nom distinct si l’original doit être conservé.
+- [ ] fichier source correct ;
+- [ ] titres cohérents ;
+- [ ] introduction relue ;
+- [ ] Réf. ID cohérentes ;
+- [ ] colonnes nécessaires visibles ;
+- [ ] fusions vérifiées ;
+- [ ] chapitres liés ;
+- [ ] photos disponibles ;
+- [ ] forum vérifié ;
+- [ ] date vérifiée ;
+- [ ] fichier exporté contrôlé.
 
 ## 10. Dépannage et précautions
 
-### Le nom indique « aucun fichier chargé »
-Retournez au menu **Fichier** et ouvrez un `.html` / `.htm`, ou faites glisser le fichier dans l’application. L’écran de démarrage n’est pas une fiche vide déjà enregistrée.
-
-### Une partie ne contient pas les données attendues
-Vérifiez que le document est bien celui qui devait être ouvert. Les structures HTML inhabituelles peuvent ne pas être interprétées comme prévu. Comparez l’aperçu et le fichier d’origine avant d’enregistrer.
-
 ### Le tableau semble incomplet
-Faites défiler horizontalement et vérifiez le panneau **Colonnes** : une colonne peut être masquée. **Tout afficher** permet de restaurer la visibilité générale.
 
-### Le tableau n’est plus dans son ordre initial
-Le bouton de tri réorganise par Réf. ID, et les contrôles de déplacement changent l’ordre manuel. Réordonnez ou rechargez le fichier original si nécessaire ; vérifiez les périodes ensuite.
+Faites défiler horizontalement et consultez la barre des colonnes masquées. Utilisez **Tout afficher** pour réafficher les colonnes cachées.
 
-### Une fusion a l’air incorrecte
-Contrôlez le début et la fin du groupe après chaque insertion, suppression ou déplacement de ligne. Les fusions de lignes sont gérées automatiquement, mais leur pertinence éditoriale dépend des données.
+### Une colonne semble avoir disparu
 
-### Un chapitre manque
-Vérifiez la Réf. ID dans le tableau, puis utilisez **Chapitres auto** pour créer les chapitres manquants. Inspectez les liens et le contenu généré avant l’export.
+Elle n’a peut-être été que masquée. Vérifiez la mention « Colonnes masquées » et la liste de colonnes, puis réactivez-la.
 
-### Une photo n’apparaît pas
-Vérifiez l’URL, l’accès à Internet et le fait que l’adresse pointe directement vers une image. Une URL d’hébergement périmée ne peut pas être réparée par l’éditeur ; remplacez-la par un lien valide.
+### Une colonne a été supprimée
 
-### Je ne trouve pas les changements après fermeture
-Les données éditées doivent être enregistrées ou exportées. Utilisez **Télécharger** pour obtenir une copie HTML locale, ou **Enregistrer** si l’enregistrement direct est disponible. La publication GitHub constitue une action distincte.
+Une suppression retire son contenu. Rechargez une copie antérieure ou annulez les modifications si l’opération est encore possible.
 
-### Prudence avec les actions destructives
-Supprimer une ligne, une colonne, une variante, une galerie, un bloc ou une section peut retirer une quantité importante de contenu. Exportez une copie avant les modifications structurelles importantes.
+### Une photo ne s’affiche pas
+
+Vérifiez que l’URL pointe directement vers une image, que l’hébergeur est accessible et que l’adresse ne contient pas d’espace superflu.
+
+### Le nom du fichier reste « aucun fichier chargé »
+
+Retournez au menu **Fichier** et ouvrez une fiche locale ou GitHub.
+
+### Les modifications ne restent pas
+
+Enregistrez, téléchargez ou publiez la fiche avant de fermer l’éditeur. L’ouverture d’une nouvelle fiche peut demander une confirmation si des modifications ne sont pas sauvegardées.
+
+### Prudence
+
+Avant de supprimer une colonne, une ligne, une variante ou une section, exportez une sauvegarde de travail.
 
 ## 11. Aide-mémoire des commandes
 
 | Commande | Effet | Vérification recommandée |
 |---|---|---|
-| `Fichier → Ouvrir un .html` | Charge un fichier local | Nom de fichier affiché dans l’en-tête |
-| `Fichier → Nouvelle fiche` | Démarre une nouvelle étude | Contrôler qu’aucune modification utile n’est perdue |
-| Navigation 1–4 | Défile vers une rubrique | Vérifier le titre de rubrique atteint |
-| `+ Ajouter un paragraphe` | Ajoute un texte introductif vide | Ordre et mise en forme dans l’aperçu |
-| `+ Insérer Source B. AZEMA` | Ajoute la mention de source préremplie | Orthographe et référence bibliographique |
-| `Colonnes` | Ouvre les options de visibilité | Colonnes attendues visibles à l’export |
-| `Masquer les colonnes vides` | Cache les colonnes sans contenu | Contrôler que rien d’utile n’a été masqué |
-| `Tout afficher` | Réaffiche les colonnes | Revoir la largeur du tableau |
-| `Trier par Réf. ID croissant` | Trie les lignes par identifiant | Vérifier que l’ordre chronologique n’était pas nécessaire |
-| `Insérer` | Ajoute une ligne au point sélectionné | Réf. ID, fusions et valeurs du nouveau groupe |
-| `Chapitres auto` | Crée/relie les chapitres manquants par Réf. ID | Relire chaque chapitre créé |
-| `Récap variantes` | Actualise les récapitulatifs depuis le tableau | Relire les formulations générées |
-| `+ Nouvelle Section` | Ajoute une section et une structure initiale | Titre, dates, variantes et galeries |
-| `+ Ajouter des photos (URL)` | Ajoute une ou plusieurs images à une galerie | URL, légende, nombre et ordre |
-| `Édition / Aperçu` | Bascule entre formulaires et rendu final | Comparer chaque partie au contenu voulu |
-| `Fichier → Enregistrer` | Enregistrement direct si disponible | Vérifier l’état du fichier source |
-| `Fichier → Télécharger` | Télécharge le HTML exporté | Ouvrir le fichier téléchargé dans un navigateur |
-| `Fichier → Sauver sur GitHub` | Publie dans le dépôt configuré | Confirmer dépôt, chemin et branche |
+| `Fichier → Ouvrir un .html` | Charge un fichier local | Nom du fichier dans l’en-tête |
+| `Fichier → Nouvelle fiche` | Démarre une nouvelle étude | Aucune modification utile à perdre |
+| Navigation 1–4 | Défile vers une rubrique | Rubrique correcte |
+| `Ajouter un paragraphe` | Ajoute un texte introductif | Ordre et formatage |
+| `Insérer Source B. AZEMA` | Ajoute la mention préremplie | Orthographe et références |
+| `Colonnes (x/y)` | Ouvre ou masque le gestionnaire | Nombre de colonnes visibles |
+| `Masquer une colonne` | Conserve les données mais cache la colonne | Barre « Colonnes masquées » |
+| `Tout afficher` | Réaffiche toutes les colonnes | Présence de toutes les données |
+| `Supprimer une colonne` | Supprime la colonne et son contenu | Confirmation puis aperçu |
+| `Trier par Réf. ID` | Trie les lignes par identifiant | Ordre prévu |
+| `Insérer` | Insère ou colle une ligne | Réf. ID et fusions |
+| `Chapitres auto` | Crée les chapitres manquants | Correspondance des Réf. ID |
+| `Récap variantes` | Actualise les récapitulatifs | Vérifier les textes générés |
+| `Ajouter des photos (URL)` | Ajoute des photos à une galerie | URLs, légendes et ordre |
+| `Édition / Aperçu` | Passe de l’édition au rendu | Contrôle complet |
+| `Enregistrer / Télécharger` | Conserve le fichier HTML | Fichier exporté relu |
+| `Sauver sur GitHub` | Publie dans le dépôt configuré | Dépôt, branche, nom et contenu |
 
 ---
 
 **Référence de l’interface :** `gourbedit_V059.1.4.html`, dépôt `gourbi-solido/gourbedit`.
-
-**Note sur les captures :** ce manuel utilise des schémas vectoriels et des maquettes textuelles redessinées à partir de la structure HTML de l’éditeur ; il ne prétend pas contenir des captures d’écran pixel par pixel.
