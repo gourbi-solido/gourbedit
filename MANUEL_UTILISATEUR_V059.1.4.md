@@ -2,7 +2,7 @@
 
 > Guide d’utilisation des quatre parties de la fiche d’étude : **1. En-tête et introduction**, **2. Tableau récapitulatif**, **3. Sections chronologiques, variantes et photos**, **4. Pied de page et date de mise à jour**.
 >
-> Manuel construit à partir de l’interface de `gourbedit_V059.1.4.html`. Les captures réelles sont ajoutées progressivement aux vues de l’éditeur ; certaines vues peuvent encore être représentées provisoirement par une maquette textuelle.
+> Manuel construit à partir de l’interface de `gourbedit_V059.1.4.html`. Les captures réelles des commandes principales sont intégrées aux sections concernées.
 
 ## Sommaire
 
@@ -56,7 +56,7 @@ Le menu déroulant **Fichier** contient les actions suivantes :
 - **Ouvrir un .html** : ouvre un fichier local.
 - **Ouvrir un fichier GitHub** : ouvre une fiche depuis le site GitHub configuré.
 - **Télécharger** : exporte la fiche HTML sur l’ordinateur.
-- **Sauver sur GitHub** : prépare une sauvegarde dans le dépôt configuré. cette action nécessite une clef chiffrée.
+- **Sauver sur GitHub** : prépare une sauvegarde dans le dépôt configuré. Cette action nécessite une clé protégée.
 
 L’état du chargement apparaît dans la bannière centrale : `Fichier : aucun fichier chargé` avant ouverture, puis le nom du fichier chargé pendant l’utilisation.
 
@@ -190,6 +190,16 @@ L’action dépend de l’état du presse-papiers :
 - sans ligne copiée : insère une ligne vide ;
 - avec une ligne copiée : colle cette ligne à la position choisie.
 
+#### Vue réelle : barre d’outils
+
+La barre supérieure affiche le nombre de colonnes visibles, le tri par Réf. ID, le compteur de position et le bouton d’insertion.
+
+![Barre d’outils du tableau et ligne d’insertion](gourbedit_v059.1.4-affichage-tableau-fiche-modele_001.png)
+
+Le repère rouge matérialise la position d’insertion. Le survol de la poignée affiche l’aide correspondante.
+
+![Infobulle de la poignée rouge de position](gourbedit_v059.1.4-affichage-tableau-fiche-modele_002.png)
+
 ### 5.3 Affichage, masquage et suppression des colonnes
 
 Chaque en-tête contient des commandes permettant de :
@@ -208,18 +218,45 @@ Ces opérations sont différenciées visuellement :
 - l’icône supprimée ressemble à une croix rouge ;
 - le bouton de la corbeille agit sur la ligne et non sur la colonne.
 
+#### Vue réelle : déplacer une colonne
+
+Les poignées de déplacement des en-têtes servent à réorganiser les colonnes. Les infobulles précisent la direction du déplacement.
+
+![Poignée de déplacement d’une colonne](gourbedit_v059.1.4-affichage-tableau-fiche-modele_003.png)
+
+![Déplacer une colonne vers la gauche](gourbedit_v059.1.4-affichage-tableau-fiche-modele_004.png)
+
+![Déplacer une colonne vers la droite](gourbedit_v059.1.4-affichage-tableau-fiche-modele_005.png)
+
+#### Vue réelle : insérer une colonne
+
+Les commandes d’insertion situées sous les en-têtes permettent de créer une colonne à gauche ou à droite de la colonne repérée.
+
+![Insérer une colonne avant la colonne sélectionnée](gourbedit_v059.1.4-affichage-tableau-fiche-modele_006.png)
+
+![Insérer une colonne après la colonne sélectionnée](gourbedit_v059.1.4-affichage-tableau-fiche-modele_007.png)
+
 Après masquage d’une ou plusieurs colonnes, une barre peut apparaître à côté du bouton **Colonnes** avec un texte comme :
 
 ```text
 [Colonnes masquées (1): + SÉRIE] [Tout afficher]
 ```
 
-Le libellé **SÉRIE** indique précisément une colonne masquée. Cette barre permet :
-
-- de retrouver rapidement la colonne masquée ;
-- de réafficher toutes les colonnes grâce à **Tout afficher**.
+Le libellé **SÉRIE** indique précisément une colonne masquée. Cette barre permet de retrouver rapidement la colonne masquée et de réafficher toutes les colonnes grâce à **Tout afficher**.
 
 Le masquage ne supprime pas la colonne. Il retire seulement son affichage du tableau visible. Les données restent conservées dans le fichier interne tant qu’elles ne sont pas supprimées.
+
+#### Vue réelle : masquer, réafficher ou supprimer une colonne
+
+L’icône d’œil barré masque la colonne sans supprimer les données. La croix rouge correspond à la suppression de la colonne : contrairement au masquage, cette opération retire la colonne du tableau.
+
+![Réafficher une colonne masquée ou toutes les colonnes](gourbedit_v059.1.4-affichage-tableau-fiche-modele_008a.png)
+
+![Masquer une colonne sans supprimer ses données](gourbedit_v059.1.4-affichage-tableau-fiche-modele_008b.png)
+
+![Supprimer une colonne](gourbedit_v059.1.4-affichage-tableau-fiche-modele_009.png)
+
+> **À retenir :** masquez une colonne pour la retirer temporairement de l’affichage. Supprimez-la uniquement si vous souhaitez retirer définitivement la colonne et son contenu. Utilisez **Tout afficher** pour rétablir les colonnes masquées.
 
 Pour masquer une colonne :
 
