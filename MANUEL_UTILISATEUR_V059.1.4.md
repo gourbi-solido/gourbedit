@@ -105,6 +105,31 @@ Ce titre est affiché en tête de la page produite. Il peut être plus complet q
 
 Les trois titres sont indépendants : modifier l’un ne remplace pas automatiquement les autres.
 
+### 4.2.1 Synchronisation automatique des références et noms de véhicules
+
+Lorsque les textes génériques tels que `[RÉFÉRENCE]` ou `[NOM DU VÉHICULE]` sont utilisés dans les champs de la partie 1, ils sont mis à jour automatiquement à partir des cellules correspondantes de la **première ligne du tableau récapitulatif** de la partie 2.
+
+L’enregistrement suit donc cette correspondance :
+
+```text
+[Titre principal / sous-titre / onglet]
+             │
+             ├── [RÉFÉRENCE]       ← cellule « Référence » de la première ligne du tableau
+             └── [NOM DU VÉHICULE] ← cellule « Véhicule » de la première ligne du tableau
+```
+
+Pour modifier ces valeurs :
+
+1. Ouvrez la partie **2. Tableau récapitulatif des variantes**.
+2. Modifiez les cellules correspondantes de la **première ligne du tableau**.
+3. Revenez à la partie 1.
+4. Vérifiez que les balises `[RÉFÉRENCE]` et `[NOM DU VÉHICULE]` ont été remplacées par les nouvelles valeurs.
+5. Utilisez **Aperçu** pour contrôler le titre final de la fiche.
+
+Le texte doit conserver exactement les balises `[RÉFÉRENCE]` et `[NOM DU VÉHICULE]` pour que la substitution automatique soit appliquée. Toute modification directe du texte déjà remplacé est indépendante de la synchronisation : modifiez plutôt la première ligne du tableau pour mettre à jour la source des données.
+
+> Exemple : si la première ligne contient `46` dans la colonne Référence et `Rolls-Royce Phantom III 1939` dans la colonne Véhicule, les occurrences correspondantes peuvent devenir automatiquement `46` et `Rolls-Royce Phantom III 1939`.
+
 ### 4.3 Paragraphes d’introduction
 
 Chaque paragraphe possède :
@@ -125,10 +150,11 @@ Les zones acceptent du HTML limité. `<i>texte</i>` produit de l’italique, `<s
 1. Modifiez le titre d’onglet.
 2. Modifiez le sous-titre.
 3. Modifiez le H1.
-4. Ajoutez les paragraphes dans l’ordre voulu.
-5. Insérez la source B. AZEMA si elle est appropriée.
-6. Supprimez les paragraphes obsolètes.
-7. Passez en **Aperçu** pour contrôler l’apparence finale.
+4. Dans la première ligne du tableau, confirmez les valeurs de la Référence et du Véhicule utilisées par `[RÉFÉRENCE]` et `[NOM DU VÉHICULE]`.
+5. Ajoutez les paragraphes dans l’ordre voulu.
+6. Insérez la source B. AZEMA si elle est appropriée.
+7. Supprimez les paragraphes obsolètes.
+8. Passez en **Aperçu** pour contrôler l’apparence finale.
 
 ## 5. Partie 2 — Tableau récapitulatif des variantes
 
